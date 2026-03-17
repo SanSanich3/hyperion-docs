@@ -98,7 +98,11 @@ export const useSvgDiagramMarkup = ({ lang, path, chart }: DiagramParamsBase) =>
     if (!contentToRender) return;
 
     const renderChart = async () => {
-      const { default: mermaid } = await import('mermaid');
+      const [{ default: mermaid }, { default: elkLayouts }] = await Promise.all([
+        import('mermaid'),
+        import('@mermaid-js/layout-elk'),
+      ]);
+      mermaid.registerLayoutLoaders(elkLayouts);
 
       try {
         setIsLoading(true);

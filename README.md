@@ -213,6 +213,26 @@ Edit `apps/docs/tailwind.config.ts` to customize Tailwind or override Fumadocs s
 - **No Code Execution**: Diagrams treated as opaque text sent to Kroki
 
 
+## Patches
+
+This project patches `@mermaid-js/layout-elk@0.2.0` to fix a circular reference crash when rendering Mermaid diagrams with ELK layout in React/Next.js ([mermaid-js/mermaid#5530](https://github.com/mermaid-js/mermaid/issues/5530)).
+
+The patch is applied automatically by `pnpm install`. To modify it:
+
+```bash
+# Edit the patch
+pnpm patch @mermaid-js/layout-elk@0.2.0 --ignore-existing
+
+# Make changes in the extracted directory, then commit
+pnpm patch-commit '<path printed by the command above>'
+```
+
+To remove the patch entirely:
+
+```bash
+pnpm patch-remove @mermaid-js/layout-elk@0.2.0
+```
+
 ## Troubleshooting
 
 ### Diagrams not rendering
@@ -221,6 +241,18 @@ Edit `apps/docs/tailwind.config.ts` to customize Tailwind or override Fumadocs s
 2. Verify diagram file path is relative to `apps/docs/diagrams`
 3. Check browser console for API errors
 4. Confirm language is in `LANG_MAP`
+
+### Mermaid ELK diagrams failing with "cyclic object value"
+
+The `@mermaid-js/layout-elk` package uses `JSON.stringify` on objects containing d3 selections that reference React-managed DOM elements. React attaches `__reactFiber$` properties with circular references to these elements. The pnpm patch in `patches/` fixes this. If you see this error after a clean install, ensure the patch was applied:
+
+```bash
+# Verify the patch is active
+grep 'patchedDependencies' package.json
+
+# Force reinstall with patch
+pnpm install
+```
 
 ### TypeScript errors
 

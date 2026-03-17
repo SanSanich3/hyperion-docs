@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "./scripts/dev.sh",
     "stop": "./scripts/stop.sh",
-    "lint":  "turbo lint",
+    "lint": "turbo lint",
     "typecheck": "turbo typecheck",
     "typegen": "turbo typegen",
     "postinstall": "pnpm typegen",
@@ -23,5 +23,10 @@
   "engines": {
     "node": ">=22.0.0",
     "pnpm": ">=10.0.0"
+  },
+  "pnpm": {
+    "patchedDependencies": {
+      "@mermaid-js/layout-elk@0.2.0": "patches/@mermaid-js__layout-elk@0.2.0.patch"
+    }
   }
 }
