@@ -3,8 +3,10 @@ services:
     build:
       context: .
       dockerfile: apps/docs/Dockerfile
+    command: ["sh", "-c", "pnpm build:openapi && pnpm turbo dev --filter=docs"]
     environment:
       - NODE_ENV=development
+      - PORT=3000
       - API_RES_PATH=openapi
       - KROKI_BASE_URL=http://kroki:8000
       - WATCHPACK_POLLING=true
