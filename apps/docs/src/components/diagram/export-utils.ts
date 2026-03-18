@@ -99,6 +99,10 @@ const getBaseSvg = (svgMarkup: string, diagramId?: string): { svgEl: SVGSVGEleme
     height = liveDimensions.height;
 
     svgEl = cloneSvgWithInlineStyles(liveSvg);
+
+    // Strip interactivity artifacts (hit areas, highlighted markers)
+    svgEl.querySelectorAll('[data-diagram-interactivity]').forEach((el) => el.remove());
+    svgEl.querySelectorAll('.diagram-highlighted').forEach((el) => el.classList.remove('diagram-highlighted'));
   } else {
     // Fallback: parse from the raw markup string
     const parser = new DOMParser();

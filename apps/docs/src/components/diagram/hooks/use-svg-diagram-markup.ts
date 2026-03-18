@@ -114,7 +114,9 @@ export const useSvgDiagramMarkup = ({ lang, path, chart }: DiagramParamsBase) =>
           theme: 'default',
         });
 
-        const { svg: mermaidSvg } = await mermaid.render(id, contentToRender.replaceAll('\\n', '\n'));
+        const diagramContent = contentToRender.replaceAll('\\n', '\n');
+
+        const { svg: mermaidSvg } = await mermaid.render(id, diagramContent);
 
         setSvg(mermaidSvg);
         setIsLoading(false);
@@ -124,8 +126,8 @@ export const useSvgDiagramMarkup = ({ lang, path, chart }: DiagramParamsBase) =>
       }
     };
 
-    renderChart().catch(() => {
-      console.error('Error while rendering mermaid');
+    renderChart().catch((error) => {
+      console.error('Error while rendering mermaid', error);
     });
   }, [chart, mermaidContent, id, lang]);
 

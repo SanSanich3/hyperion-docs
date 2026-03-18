@@ -1,6 +1,6 @@
 'use client';
 
-import React, { forwardRef, useId } from 'react';
+import React, { forwardRef, useEffect, useId, useRef } from 'react';
 import { ExpandIcon, LoaderIcon } from 'lucide-react';
 import { LANG_NAME_MAP, SupportedLanguages } from '@/lib/constants';
 import { cn } from '@/lib/utils';
@@ -8,7 +8,7 @@ import { GraphvizIcon, MermaidIcon, PlantumlIcon } from '../icons';
 import { useModal } from '../modal-launcher';
 import { PreviewModal } from '../preview-modal';
 import { ExportMenu } from './export-menu';
-import { useSvgDiagramMarkup } from './hooks';
+import { useSvgDiagramMarkup, useDiagramInteractivity } from './hooks';
 import { type DiagramParams } from './types';
 
 type DiagramProps = DiagramParams & {
@@ -24,11 +24,21 @@ const IconMap = {
 export const Diagram = forwardRef<HTMLDivElement, DiagramProps>(({ lang, path, className, chart }, ref) => {
   const diagramId = useId();
   const { svg, isLoading } = useSvgDiagramMarkup({ lang, path, chart });
+  const svgContainerRef = useRef<HTMLDivElement>(null);
+
+  // Set innerHTML manually so React re-renders don't replace the SVG DOM
+  useEffect(() => {
+    if (svgContainerRef.current && svg) {
+      svgContainerRef.current.innerHTML = svg;
+    }
+  }, [svg]);
+
+  useDiagramInteractivity(svgContainerRef, { lang, svg });
 
   const modal = useModal(PreviewModal);
 
   const handleOpenWhiteboardModal = () => {
-    modal.open({ svg }).catch(() => {
+    modal.open({ svg, lang }).catch(() => {
       console.error('Error while opening modal');
     });
   };
@@ -67,11 +77,13 @@ export const Diagram = forwardRef<HTMLDivElement, DiagramProps>(({ lang, path, c
           <LoaderIcon role="status" aria-label="Loading" className={cn('size-6 animate-spin', className)} /> Loading...
         </div>
       )}
-      <div
-        data-diagram-id={diagramId}
-        className="flex justify-center items-center w-full [&>svg]:!w-full h-full [&>svg]:!h-auto"
-        dangerouslySetInnerHTML={{ __html: svg }}
-      />
+      <div className="relative w-full h-full">
+        <div
+          ref={svgContainerRef}
+          data-diagram-id={diagramId}
+          className="flex justify-center items-center w-full [&>svg]:!w-full h-full [&>svg]:!h-auto"
+        />
+      </div>
     </div>
   );
 });

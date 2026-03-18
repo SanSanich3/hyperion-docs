@@ -8,16 +8,17 @@ import { Whiteboard } from './whiteboard/whiteboard';
 
 interface PreviewModalProps {
   svg: string;
+  lang: string;
 }
 
-export const PreviewModal: FC<PreviewModalProps> = ({ svg }) => {
+export const PreviewModal: FC<PreviewModalProps> = ({ svg, lang }) => {
   const { close } = useModalContext();
 
   return (
     <div
       role="button"
       tabIndex={0}
-      className="top-0 left-0 z-50 fixed flex justify-center items-center bg-zinc-800/20 backdrop-blur-xs outline-none w-full h-full"
+      className="top-0 left-0 z-50 fixed flex justify-center items-center gap-4 bg-zinc-800/20 backdrop-blur-xs outline-none w-full h-full"
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           close();
@@ -55,10 +56,15 @@ export const PreviewModal: FC<PreviewModalProps> = ({ svg }) => {
             </button>
           </div>
         </div>
-        <div className="flex flex-1 justify-center items-stretch h-[calc(100%-52px)] overflow-hidden">
-          <Whiteboard svg={svg} />
+        <div className="flex flex-1 items-stretch h-[calc(100%-52px)] overflow-hidden">
+          <Whiteboard svg={svg} lang={lang} />
         </div>
       </div>
+      <div
+        data-diagram-dialog-target
+        className="hidden has-[*]:flex flex-col absolute left-[calc(50%+36.5rem)] top-1/2 -translate-y-1/2 bg-white/90 backdrop-blur-sm border border-zinc-300 rounded-lg p-4 w-80 max-h-[85vh] overflow-y-auto shadow-lg"
+        onClick={(e) => e.stopPropagation()}
+      />
     </div>
   );
 };

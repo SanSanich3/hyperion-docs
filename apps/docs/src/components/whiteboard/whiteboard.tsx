@@ -19,10 +19,11 @@ import '@xyflow/react/dist/style.css';
 
 interface WhiteboardProps {
   svg: string;
+  lang: string;
   messages?: string[];
 }
 
-export const Whiteboard: FC<WhiteboardProps> = ({ svg, messages }) => {
+export const Whiteboard: FC<WhiteboardProps> = ({ svg, lang, messages }) => {
   const [reactFlowInstance, setReactFlowInstance] = useState<ReactFlowInstance | null>(null);
 
   const initialNodes: Node[] = useMemo(
@@ -31,7 +32,7 @@ export const Whiteboard: FC<WhiteboardProps> = ({ svg, messages }) => {
         id: 'diagram',
         type: 'image',
         position: { x: 0, y: 0 },
-        data: { svg, messages },
+        data: { svg, messages, lang },
         style: {
           width: 'auto',
           height: 'auto',
@@ -40,7 +41,7 @@ export const Whiteboard: FC<WhiteboardProps> = ({ svg, messages }) => {
         },
       },
     ],
-    [svg, messages],
+    [svg, messages, lang],
   );
 
   const nodeTypes = {
@@ -71,7 +72,7 @@ export const Whiteboard: FC<WhiteboardProps> = ({ svg, messages }) => {
 
   useEffect(() => {
     setNodes(initialNodes);
-  }, [svg, messages]);
+  }, [svg, messages, lang]);
 
   return (
     <ReactFlow

@@ -1,5 +1,6 @@
 import '@/styles/globals.css';
 import '@/styles/react-flow.css';
+import '@/styles/diagram-interactivity.css';
 import type { ReactNode } from 'react';
 import { RootProvider } from 'fumadocs-ui/provider';
 import type { Metadata } from 'next';
